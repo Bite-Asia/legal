@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open in Bite</title>
+<meta name="description" content="Bite is where friends keep the places they eat, and what they thought of them.">
+<meta property="og:title" content="See this on Bite">
+<meta property="og:description" content="Bite is where friends keep the places they eat, and what they thought of them.">
+<meta property="og:image" content="https://bite-asia.github.io/legal/brand/bite-avatar.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
+<style>
+  body { margin: 0; background: #B5D334; color: #43301E; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 64px 24px; text-align: center; }
+  img { width: 92px; height: 92px; border-radius: 24px; }
+  h1 { font-size: 32px; line-height: 1.1; letter-spacing: -1px; margin: 22px 0 8px; }
+  p { margin: 0 0 26px; }
+  a.btn { display: block; border-radius: 999px; padding: 16px 20px; font-weight: 800; font-size: 17px; text-decoration: none; margin: 0 0 12px; }
+  a.open { background: #43301E; color: #F2F0EC; }
+  a.get { background: #F2F0EC; color: #43301E; }
+  .small { font-size: 14px; margin-top: 18px; opacity: .8; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<img src="../brand/bite-avatar.png" alt="Bite">
+<h1 id="title">See This on Bite</h1>
+<p id="line">Bite is where friends keep the places they eat, and what they thought of them.</p>
+<a class="btn open" id="open" href="#" hidden>Open in Bite</a>
+<a class="btn get" id="get" href="#" hidden>Get Bite</a>
+<p class="small" id="hint" hidden>New here? Get Bite first, then tap this link again.</p>
+</main>
+<script>
+// The landing page behind every link shared from Bite.
+//   ?to=/post/<id>   (also /restaurant, /playlist, /user, /invite, /curated)
+// "Open in Bite" hands that address to the app. "Get Bite" is for a
+// phone without it. Only the addresses below are honoured, so this page
+// cannot be used to send anyone anywhere else. Nothing here reads or
+// stores anything about the visitor.
+(function () {
+  // Where a phone without Bite gets it. TestFlight's public link for
+  // now, the App Store page later. Empty: the button stays hidden.
+  var GET_BITE = '';
+  var TITLES = { post: 'See This Post on Bite', restaurant: 'See This Place on Bite', playlist: 'See This List on Bite',
+    curated: 'See This List on Bite', user: 'See This Profile on Bite', invite: 'Join Me on Bite' };
+  var to = new URLSearchParams(location.search).get('to') || '';
+  var m = /^\/(post|restaurant|playlist|user|invite|curated)\/[A-Za-z0-9_.-]{1,64}$/.exec(to);
+  if (m) {
+    document.getElementById('title').textContent = TITLES[m[1]];
+    var open = document.getElementById('open');
+    open.href = 'bite:/' + to;
+    open.hidden = false;
+  }
+  if (/^https:\/\/(testflight\.apple\.com|apps\.apple\.com)\//.test(GET_BITE)) {
+    var get = document.getElementById('get');
+    get.href = GET_BITE;
+    get.hidden = false;
+    if (m) document.getElementById('hint').hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
